@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFind — Lost & Found</title>
+<style>
+:root{--navy:#17243a;--blue:#4169e1;--pale:#eef3ff;--ink:#202b3c;--muted:#718096;--line:#e5eaf2;--green:#16845b;--bg:#f7f9fc}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.5px}.brand span{color:#9fb5ff}
+nav{display:flex;gap:18px;align-items:center}nav a{color:#dce5ff;text-decoration:none;font-size:14px}
+.container{max-width:1080px;margin:auto;padding:30px 20px}
+.hero{background:linear-gradient(120deg,#eaf0ff,#f7f9ff);border:1px solid #dce5ff;border-radius:22px;padding:34px;display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center}
+.eyebrow{color:var(--blue);font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:1.5px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:12px 0;color:var(--navy);letter-spacing:-1.5px}
+.hero p{color:#58677d;line-height:1.6;max-width:560px}
+.hero-art{background:white;border-radius:18px;padding:24px;text-align:center;border:1px solid #e1e8fb}
+.hero-art .emoji{font-size:64px}.hero-art strong{display:block;margin-top:8px;color:var(--navy)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button,.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:14px}
+.primary{background:var(--blue);color:white}.secondary{background:white;color:var(--navy);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.stat b{font-size:23px;color:var(--navy);display:block}.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:30px 0 15px}.section-head h2{margin:0;color:var(--navy);font-size:23px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select,input,textarea,select{font:inherit}
+.toolbar input{flex:1;min-width:190px}.field{width:100%;padding:12px;border:1px solid #dce2ec;border-radius:10px;background:white;outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4169e11a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 4px 15px #1d35570a}
+.card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.item-icon{width:43px;height:43px;background:var(--pale);border-radius:12px;display:grid;place-items:center;font-size:23px}
+.tag{font-size:10px;font-weight:800;padding:6px 8px;border-radius:20px;background:#e9f7f1;color:var(--green);text-transform:uppercase}.tag.lost{background:#fff1e9;color:#b65a23}
+.card h3{font-size:16px;margin:14px 0 6px}.card p{font-size:13px;color:var(--muted);line-height:1.5;margin:5px 0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;color:#6b7789;font-size:11px;margin:12px 0}
+.card button{width:100%;margin-top:8px;background:#f0f4ff;color:var(--blue)}
+.empty{background:white;border:1px dashed #cbd5e1;border-radius:15px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}.step{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.step b{display:block;margin:8px 0;color:var(--navy)}.step p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+footer{text-align:center;padding:30px 15px;color:#8a96a8;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#0b1729a8;z-index:5;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}
+.modal-box{background:white;border-radius:18px;padding:24px;width:min(520px,100%);box-shadow:0 20px 60px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0;color:var(--navy)}.close{background:#f1f4f8;padding:7px 11px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.form-grid label{font-size:12px;font-weight:700;color:#536176;display:block}.form-grid input,.form-grid select,.form-grid textarea{margin-top:6px}.full{grid-column:1/-1}.notice{background:#fff8e8;border:1px solid #f5e5b7;border-radius:10px;padding:11px;font-size:12px;color:#765b19;line-height:1.5;margin-top:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{display:none}.grid{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}}
+@media(max-width:480px){header{padding:16px 5%}nav a{display:none}.container{padding:22px 14px}.hero{padding:24px 20px}.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Campus<span>Find</span> 🔎</div>
+  <nav><a href="#browse">Browse items</a><a href="#how">How it works</a><button class="primary" onclick="openModal()">Report an item</button></nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">A simple campus community solution</div>
+      <h1>Lost something?<br>Let's find it.</h1>
+      <p>CampusFind brings lost and found reports into one place. Search recent reports, share details about an item, and help belongings find their way back to their owners.</p>
+      <div class="actions"><button class="primary" onclick="openModal()">＋ Report an item</button><button class="secondary" onclick="document.getElementById('browse').scrollIntoView({behavior:'smooth'})">Browse reports ↓</button></div>
+    </div>
+    <div class="hero-art"><div class="emoji">🎒 🔑 📚</div><strong>One place. Fewer lost belongings.</strong><p style="font-size:12px;margin-bottom:0">A sample demonstration for a college campus</p></div>
+  </section>
+  <section class="stats">
+    <div class="stat"><b id="totalCount">6</b><span>Community reports</span></div>
+    <div class="stat"><b id="lostCount">3</b><span>Items reported lost</span></div>
+    <div class="stat"><b id="foundCount">3</b><span>Items reported found</span></div>
+  </section>
+  <section id="browse">
+    <div class="section-head"><div><h2>Recent reports</h2><p>Search the sample campus listings or add your own report.</p></div></div>
+    <div class="toolbar">
+      <input class="field" id="search" placeholder="Search item, location or description…" oninput="renderItems()">
+      <select class="field" id="typeFilter" style="max-width:155px" onchange="renderItems()"><option value="all">All reports</option><option value="lost">Lost items</option><option value="found">Found items</option></select>
+      <select class="field" id="categoryFilter" style="max-width:165px" onchange="renderItems()"><option value="all">All categories</option><option>Electronics</option><option>Stationery</option><option>Accessories</option><option>Books</option><option>Other</option></select>
+    </div>
+    <div class="grid" id="items"></div>
+  </section>
+  <section id="how">
+    <div class="section-head"><div><h2>How CampusFind works</h2><p>Three simple steps to reconnect people with their belongings.</p></div></div>
+    <div class="how">
+      <div class="step"><div class="item-icon">📝</div><b>1. Report</b><p>A student submits whether an item was lost or found, along with its description and location.</p></div>
+      <div class="step"><div class="item-icon">🔍</div><b>2. Search</b><p>Other students browse and filter reports to find a possible match.</p></div>
+      <div class="step"><div class="item-icon">🤝</div><b>3. Reconnect</b><p>The person who posted the report can be contacted through the campus's approved process to verify ownership and arrange collection.</p></div>
+    </div>
+  </section>
+  <div class="notice"><b>Prototype note:</b> This is a front-end demonstration. Reports are saved only in this browser on this device. A real campus-wide service would need a shared database, user verification and a safe handover process.</div>
+</main>
+<footer>CampusFind · Nirman Lab concept prototype · Demonstration data only</footer>
+
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <div class="modal-head"><h2 id="modalTitle">Report an item</h2><button class="close" onclick="closeModal()" aria-label="Close">✕</button></div>
+  <form id="reportForm">
+   <div class="form-grid">
+    <label>Report type<select class="field" id="reportType" required><option value="lost">I lost an item</option><option value="found">I found an item</option></select></label>
+    <label>Category<select class="field" id="reportCategory" required><option>Electronics</option><option>Stationery</option><option>Accessories</option><option>Books</option><option>Other</option></select></label>
+    <label class="full">Item name<input class="field" id="itemName" placeholder="e.g. Blue water bottle" required maxlength="55"></label>
+    <label class="full">Description<textarea class="field" id="itemDescription" rows="2" placeholder="Colour, brand or other identifying details" required maxlength="180"></textarea></label>
+    <label class="full">Last seen / found location<input class="field" id="itemLocation" placeholder="e.g. Engineering building, first floor" required maxlength="75"></label>
+   </div>
+   <div class="notice">For safety, do not publish phone numbers, home addresses, student ID numbers or sensitive personal details in this demo.</div>
+   <button class="primary" style="width:100%;margin-top:16px" type="submit">Publish report</button>
+  </form>
+ </div>
+</div>
+<script>
+const starterItems=[
+{id:1,type:'lost',category:'Electronics',name:'Black wireless earbuds case',desc:'Small black charging case. Brand logo on the front.',location:'Library, second floor',date:'Today',icon:'🎧',status:'Open'},
+{id:2,type:'found',category:'Stationery',name:'Blue geometry box',desc:'Blue plastic geometry box with a few instruments inside.',location:'Room 204',date:'Today',icon:'📐',status:'Open'},
+{id:3,type:'lost',category:'Accessories',name:'Silver keychain with two keys',desc:'A small silver keychain with a round tag.',location:'College canteen',date:'Yesterday',icon:'🔑',status:'Open'},
+{id:4,type:'found',category:'Books',name:'Engineering Mathematics notebook',desc:'Black notebook with handwritten class notes.',location:'Near the main staircase',date:'Yesterday',icon:'📓',status:'Open'},
+{id:5,type:'lost',category:'Accessories',name:'Transparent water bottle',desc:'Clear bottle with a green cap and stickers.',location:'Sports area',date:'18 Dec',icon:'🧴',status:'Open'},
+{id:6,type:'found',category:'Electronics',name:'USB flash drive',desc:'Small silver USB drive. Owner should verify its contents.',location:'Computer laboratory',date:'18 Dec',icon:'💾',status:'Open'}
+];
+function loadItems(){try{const saved=localStorage.getItem('campusfind-items');return saved?JSON.parse(saved):starterItems}catch(e){return starterItems}}
+let items=loadItems();
+const icons={Electronics:'🎧',Stationery:'📐',Accessories:'🔑',Books:'📚',Other:'📦'};
+function save(){localStorage.setItem('campusfind-items',JSON.stringify(items))}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderItems(){
+ const q=document.getElementById('search').value.toLowerCase(),t=document.getElementById('typeFilter').value,c=document.getElementById('categoryFilter').value;
+ const filtered=items.filter(x=>(t==='all'||x.type===t)&&(c==='all'||x.category===c)&&[x.name,x.desc,x.location].join(' ').toLowerCase().includes(q));
+ document.getElementById('items').innerHTML=filtered.length?filtered.map(x=>`<article class="card"><div class="card-top"><div class="item-icon">${x.icon||icons[x.category]||'📦'}</div><span class="tag ${x.type}">${x.type}</span></div><h3>${escapeHTML(x.name)}</h3><p>${escapeHTML(x.desc)}</p><div class="meta"><span>📍 ${escapeHTML(x.location)}</span><span>◷ ${escapeHTML(x.date)}</span></div><button onclick="showDetails(${x.id})">View report</button></article>`).join(''):'<div class="empty">No matching reports found. Try another search or publish a new report.</div>';
+ document.getElementById('totalCount').textContent=items.length;
+ document.getElementById('lostCount').textContent=items.filter(x=>x.type==='lost').length;
+ document.getElementById('foundCount').textContent=items.filter(x=>x.type==='found').length;
+}
+function openModal(){document.getElementById('reportModal').classList.add('show')}
+function closeModal(){document.getElementById('reportModal').classList.remove('show')}
+function showDetails(id){const x=items.find(a=>a.id===id);if(!x)return;alert(`${x.type.toUpperCase()} REPORT\n\n${x.name}\n${x.desc}\n\nLocation: ${x.location}\nCategory: ${x.category}\n\nDemo note: In a real campus deployment, the owner would verify identifying details through an approved campus process before collecting the item.`)}
+document.getElementById('reportForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const category=document.getElementById('reportCategory').value;
+ const item={id:Date.now(),type:document.getElementById('reportType').value,category,name:document.getElementById('itemName').value.trim(),desc:document.getElementById('itemDescription').value.trim(),location:document.getElementById('itemLocation').value.trim(),date:'Just now',icon:icons[category]||'📦',status:'Open'};
+ items.unshift(item);save();renderItems();e.target.reset();closeModal();document.getElementById('browse').scrollIntoView({behavior:'smooth'});alert('Your demo report has been published on this device.');
+});
+document.getElementById('reportModal').addEventListener('click',e=>{if(e.target.id==='reportModal')closeModal()});
+renderItems();
+</script>
+</body>
+</html>
